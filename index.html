@@ -5,55 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geo-Collector Pro | Perekam Koordinat & GIS</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
     <!-- Leaflet CSS & JS untuk Peta Interaktif -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 50%, #e2e8f0 100%);
-        }
-
-        .font-mono-code {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Efek Glassmorphism */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-        }
-
-        /* Kustom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        /* Z-Index Peta agar tidak menutupi modal */
-        #map {
-            z-index: 10;
-        }
-    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="text-slate-800 min-h-screen pb-12 antialiased selection:bg-blue-500 selection:text-white">
@@ -62,27 +28,35 @@
     <div class="max-w-lg mx-auto sm:pt-6 px-0 sm:px-4">
 
         <!-- Header -->
-        <header class="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white p-6 sm:rounded-t-3xl shadow-xl relative overflow-hidden">
+        <header
+            class="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white p-6 sm:rounded-t-3xl shadow-xl relative overflow-hidden">
             <div class="relative z-10 flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-2.5">
                         <div class="p-2 bg-white/15 rounded-xl backdrop-blur-sm">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
                         </div>
                         <div>
-                            <h1 class="text-xl font-bold tracking-tight">Geo-Collector <span class="text-xs font-medium bg-white/20 px-2 py-0.5 rounded-full align-middle ml-1">PRO</span></h1>
+                            <h1 class="text-xl font-bold tracking-tight">Geo-Collector <span
+                                    class="text-xs font-medium bg-white/20 px-2 py-0.5 rounded-full align-middle ml-1">PRO</span>
+                            </h1>
                             <p class="text-blue-100 text-xs mt-0.5">Survei Lapangan & Ekspor GIS</p>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Status Akurasi Badge -->
                 <div id="accuracy-badge" class="hidden flex-col items-end">
                     <span class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Akurasi GPS</span>
-                    <span id="accuracy-value" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-white mt-0.5">± 0 m</span>
+                    <span id="accuracy-value"
+                        class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-white mt-0.5">±
+                        0 m</span>
                 </div>
             </div>
 
@@ -100,7 +74,8 @@
                 <button id="btn-center-map" type="button" title="Pusatkan ke Lokasi Saat Ini"
                     class="hidden absolute bottom-3 right-3 z-20 bg-white/95 hover:bg-white text-slate-700 p-2 rounded-xl shadow-md border border-slate-200 transition active:scale-95">
                     <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </button>
             </div>
@@ -109,8 +84,10 @@
             <button id="btn-get-location" type="button"
                 class="w-full bg-blue-50/90 hover:bg-blue-100 text-blue-700 border border-blue-200/80 font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] shadow-sm">
                 <svg id="icon-gps" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
                 <span id="btn-get-location-text">Ambil Koordinat Saat Ini</span>
             </button>
@@ -118,13 +95,15 @@
             <!-- Tampilan Koordinat & Elevasi -->
             <div class="grid grid-cols-2 gap-3">
                 <div class="relative">
-                    <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Latitude</label>
+                    <label
+                        class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Latitude</label>
                     <input type="text" id="lat-display" readonly
                         class="w-full bg-white/70 border border-slate-200 rounded-xl py-2 px-3 text-xs text-slate-700 font-mono-code outline-none"
                         placeholder="-">
                 </div>
                 <div class="relative">
-                    <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Longitude</label>
+                    <label
+                        class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Longitude</label>
                     <input type="text" id="lng-display" readonly
                         class="w-full bg-white/70 border border-slate-200 rounded-xl py-2 px-3 text-xs text-slate-700 font-mono-code outline-none"
                         placeholder="-">
@@ -137,13 +116,15 @@
             <form id="geo-form" class="space-y-3.5">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="sm:col-span-2">
-                        <label for="location-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama / Kode Titik</label>
+                        <label for="location-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama / Kode
+                            Titik</label>
                         <input type="text" id="location-name"
                             class="w-full bg-white border border-slate-300 rounded-xl py-2.5 px-3 text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
                             placeholder="Misal: BM-01 / Tiang Listrik">
                     </div>
                     <div>
-                        <label for="location-category" class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+                        <label for="location-category"
+                            class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
                         <select id="location-category"
                             class="w-full bg-white border border-slate-300 rounded-xl py-2.5 px-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
                             <option value="Umum">Umum</option>
@@ -156,7 +137,8 @@
                 </div>
 
                 <div>
-                    <label for="location-notes" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                    <label for="location-notes" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan
+                        <span class="text-slate-400 font-normal">(Opsional)</span></label>
                     <input type="text" id="location-notes"
                         class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
                         placeholder="Deskripsi kondisi lapangan...">
@@ -165,7 +147,9 @@
                 <button type="submit" id="btn-save"
                     class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] shadow-lg shadow-blue-500/25">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4">
+                        </path>
                     </svg>
                     <span>Simpan Titik Koordinat</span>
                 </button>
@@ -177,9 +161,10 @@
             <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                 <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
                     Daftar Titik
-                    <span id="data-count" class="text-xs bg-blue-100 text-blue-700 py-0.5 px-2.5 rounded-full font-semibold">0</span>
+                    <span id="data-count"
+                        class="text-xs bg-blue-100 text-blue-700 py-0.5 px-2.5 rounded-full font-semibold">0</span>
                 </h2>
-                
+
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-1.5">
                     <button id="btn-export-csv" type="button" title="Unduh format CSV"
@@ -201,8 +186,10 @@
             <div class="relative mb-3">
                 <input type="text" id="search-input" placeholder="Cari nama titik atau kategori..."
                     class="w-full bg-white/80 border border-slate-200 rounded-xl py-2 pl-9 pr-3 text-xs text-slate-700 focus:ring-2 focus:ring-blue-500 outline-none transition">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
             </div>
 
@@ -214,38 +201,52 @@
     </div>
 
     <!-- Toast Container -->
-    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-sm"></div>
+    <div id="toast-container"
+        class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-sm">
+    </div>
 
     <!-- Modal Konfirmasi Hapus Semua -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
-        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-200">
+    <div id="confirm-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+        <div
+            class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-200">
             <div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center mb-4 text-rose-600">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                    </path>
                 </svg>
             </div>
             <h3 class="text-lg font-bold text-slate-800 mb-1">Hapus Semua Data?</h3>
-            <p class="text-slate-500 text-xs leading-relaxed mb-6">Semua titik koordinat yang tersimpan di browser ini akan dihapus secara permanen dan tidak bisa dikembalikan.</p>
+            <p class="text-slate-500 text-xs leading-relaxed mb-6">Semua titik koordinat yang tersimpan di browser ini
+                akan dihapus secara permanen dan tidak bisa dikembalikan.</p>
             <div class="flex justify-end gap-2.5">
-                <button id="btn-modal-cancel" type="button" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">Batal</button>
-                <button id="btn-modal-confirm" type="button" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition">Ya, Hapus Semua</button>
+                <button id="btn-modal-cancel" type="button"
+                    class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">Batal</button>
+                <button id="btn-modal-confirm" type="button"
+                    class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition">Ya,
+                    Hapus Semua</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Edit Item -->
-    <div id="edit-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
-        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-200">
+    <div id="edit-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+        <div
+            class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-200">
             <h3 class="text-base font-bold text-slate-800 mb-4">Edit Data Titik</h3>
             <form id="edit-form" class="space-y-3">
                 <input type="hidden" id="edit-id">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Titik</label>
-                    <input type="text" id="edit-name" required class="w-full border border-slate-300 rounded-xl py-2 px-3 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="edit-name" required
+                        class="w-full border border-slate-300 rounded-xl py-2 px-3 text-sm outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
-                    <select id="edit-category" class="w-full border border-slate-300 rounded-xl py-2 px-3 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="edit-category"
+                        class="w-full border border-slate-300 rounded-xl py-2 px-3 text-sm outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="Umum">Umum</option>
                         <option value="Infrastruktur">Infrastruktur</option>
                         <option value="Fasilitas">Fasilitas</option>
@@ -255,527 +256,23 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan</label>
-                    <input type="text" id="edit-notes" class="w-full border border-slate-300 rounded-xl py-2 px-3 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="edit-notes"
+                        class="w-full border border-slate-300 rounded-xl py-2 px-3 text-sm outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" id="btn-edit-cancel" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">Batal</button>
-                    <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition">Simpan Perubahan</button>
+                    <button type="button" id="btn-edit-cancel"
+                        class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">Batal</button>
+                    <button type="submit"
+                        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition">Simpan
+                        Perubahan</button>
                 </div>
             </form>
         </div>
     </div>
 
+
     <!-- Clean Code JavaScript Application -->
-    <script>
-        (() => {
-            'use strict';
-
-            // ==========================================
-            // 1. STATE & STORAGE MANAGEMENT
-            // ==========================================
-            const STORAGE_KEY = 'geoCollectorProData';
-
-            const state = {
-                currentPosition: null, // { lat, lng, accuracy, altitude }
-                records: JSON.parse(localStorage.getItem(STORAGE_KEY)) || [],
-                searchQuery: ''
-            };
-
-            const saveRecords = () => {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
-            };
-
-            // ==========================================
-            // 2. DOM ELEMENTS CACHE
-            // ==========================================
-            const dom = {
-                btnGetLocation: document.getElementById('btn-get-location'),
-                btnGetLocationText: document.getElementById('btn-get-location-text'),
-                iconGps: document.getElementById('icon-gps'),
-                btnCenterMap: document.getElementById('btn-center-map'),
-                accuracyBadge: document.getElementById('accuracy-badge'),
-                accuracyValue: document.getElementById('accuracy-value'),
-                latDisplay: document.getElementById('lat-display'),
-                lngDisplay: document.getElementById('lng-display'),
-                geoForm: document.getElementById('geo-form'),
-                locationName: document.getElementById('location-name'),
-                locationCategory: document.getElementById('location-category'),
-                locationNotes: document.getElementById('location-notes'),
-                dataList: document.getElementById('data-list'),
-                dataCount: document.getElementById('data-count'),
-                searchInput: document.getElementById('search-input'),
-                btnExportCsv: document.getElementById('btn-export-csv'),
-                btnExportGeojson: document.getElementById('btn-export-geojson'),
-                btnClearAll: document.getElementById('btn-clear-all'),
-                toastContainer: document.getElementById('toast-container'),
-                confirmModal: document.getElementById('confirm-modal'),
-                btnModalCancel: document.getElementById('btn-modal-cancel'),
-                btnModalConfirm: document.getElementById('btn-modal-confirm'),
-                editModal: document.getElementById('edit-modal'),
-                editForm: document.getElementById('edit-form'),
-                editId: document.getElementById('edit-id'),
-                editName: document.getElementById('edit-name'),
-                editCategory: document.getElementById('edit-category'),
-                editNotes: document.getElementById('edit-notes'),
-                btnEditCancel: document.getElementById('btn-edit-cancel')
-            };
-
-            // ==========================================
-            // 3. MAP MODULE (LEAFLET.JS)
-            // ==========================================
-            const MapManager = {
-                map: null,
-                currentMarker: null,
-                accuracyCircle: null,
-                savedMarkersLayer: null,
-
-                init() {
-                    // Default view: Indonesia tengah
-                    this.map = L.map('map', { zoomControl: false }).setView([-2.5489, 118.0149], 4);
-                    
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; OpenStreetMap',
-                        maxZoom: 19
-                    }).addTo(this.map);
-
-                    this.savedMarkersLayer = L.layerGroup().addTo(this.map);
-                    this.renderSavedMarkers();
-                },
-
-                updateCurrentLocation(lat, lng, accuracy) {
-                    const latLng = [lat, lng];
-                    this.map.setView(latLng, 17);
-
-                    if (this.currentMarker) {
-                        this.currentMarker.setLatLng(latLng);
-                    } else {
-                        this.currentMarker = L.marker(latLng).addTo(this.map)
-                            .bindPopup('<b>Posisi Anda Saat Ini</b>').openPopup();
-                    }
-
-                    if (this.accuracyCircle) {
-                        this.accuracyCircle.setLatLng(latLng).setRadius(accuracy);
-                    } else {
-                        this.accuracyCircle = L.circle(latLng, {
-                            radius: accuracy,
-                            color: '#2563eb',
-                            fillColor: '#3b82f6',
-                            fillOpacity: 0.15,
-                            weight: 1
-                        }).addTo(this.map);
-                    }
-
-                    dom.btnCenterMap.classList.remove('hidden');
-                },
-
-                renderSavedMarkers() {
-                    this.savedMarkersLayer.clearLayers();
-                    const bounds = [];
-
-                    state.records.forEach(item => {
-                        const marker = L.circleMarker([item.lat, item.lng], {
-                            radius: 7,
-                            fillColor: '#10b981',
-                            color: '#ffffff',
-                            weight: 2,
-                            opacity: 1,
-                            fillOpacity: 0.9
-                        }).bindPopup(`
-                            <div class="text-xs">
-                                <strong class="text-slate-800">${escapeHTML(item.name)}</strong><br>
-                                <span class="text-slate-500">${escapeHTML(item.category)}</span>
-                            </div>
-                        `);
-                        this.savedMarkersLayer.addLayer(marker);
-                        bounds.push([item.lat, item.lng]);
-                    });
-
-                    // Jika belum ada posisi GPS aktif tapi ada data tersimpan, fokuskan peta ke data
-                    if (!state.currentPosition && bounds.length > 0) {
-                        this.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 16 });
-                    }
-                },
-
-                focusPoint(lat, lng) {
-                    this.map.setView([lat, lng], 18);
-                }
-            };
-
-            // ==========================================
-            // 4. UTILITIES
-            // ==========================================
-            const escapeHTML = (str) => {
-                if (!str) return '';
-                return str.replace(/[&<>'"]/g, tag => ({
-                    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-                }[tag]));
-            };
-
-            const showToast = (message, type = 'info') => {
-                const toast = document.createElement('div');
-                const styles = {
-                    success: 'bg-emerald-600 text-white',
-                    error: 'bg-rose-600 text-white',
-                    info: 'bg-slate-800 text-white'
-                };
-
-                toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 transform -translate-y-4 opacity-0 transition-all duration-300 text-xs font-medium`;
-                toast.textContent = message;
-
-                dom.toastContainer.appendChild(toast);
-                requestAnimationFrame(() => toast.classList.remove('-translate-y-4', 'opacity-0'));
-
-                setTimeout(() => {
-                    toast.classList.add('-translate-y-4', 'opacity-0');
-                    setTimeout(() => toast.remove(), 300);
-                }, 3000);
-            };
-
-            const toggleModal = (modalEl, show) => {
-                const dialog = modalEl.querySelector('div');
-                if (show) {
-                    modalEl.classList.remove('hidden');
-                    setTimeout(() => {
-                        modalEl.classList.remove('opacity-0');
-                        dialog.classList.remove('scale-95');
-                    }, 10);
-                } else {
-                    modalEl.classList.add('opacity-0');
-                    dialog.classList.add('scale-95');
-                    setTimeout(() => modalEl.classList.add('hidden'), 200);
-                }
-            };
-
-            const downloadFile = (content, filename, mimeType) => {
-                const blob = new Blob([content], { type: mimeType });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-            };
-
-            // ==========================================
-            // 5. CORE FEATURES
-            // ==========================================
-            const fetchGPSLocation = () => {
-                if (!navigator.geolocation) {
-                    showToast('Browser tidak mendukung Geolocation.', 'error');
-                    return;
-                }
-
-                dom.btnGetLocation.disabled = true;
-                dom.btnGetLocation.classList.add('opacity-70', 'cursor-not-allowed');
-                dom.iconGps.classList.add('animate-spin');
-                dom.btnGetLocationText.textContent = 'Mencari sinyal satelit...';
-
-                navigator.geolocation.getCurrentPosition(
-                    ({ coords }) => {
-                        state.currentPosition = {
-                            lat: coords.latitude,
-                            lng: coords.longitude,
-                            accuracy: Math.round(coords.accuracy),
-                            altitude: coords.altitude ? Math.round(coords.altitude) : null
-                        };
-
-                        dom.latDisplay.value = state.currentPosition.lat.toFixed(7);
-                        dom.lngDisplay.value = state.currentPosition.lng.toFixed(7);
-
-                        // Update Badge Akurasi
-                        dom.accuracyBadge.classList.remove('hidden');
-                        dom.accuracyBadge.classList.add('flex');
-                        dom.accuracyValue.textContent = `± ${state.currentPosition.accuracy} m`;
-
-                        MapManager.updateCurrentLocation(
-                            state.currentPosition.lat,
-                            state.currentPosition.lng,
-                            state.currentPosition.accuracy
-                        );
-
-                        showToast('Koordinat GPS terkunci!', 'success');
-                        resetGPSButton();
-                    },
-                    (error) => {
-                        const errorMessages = {
-                            1: 'Izin lokasi ditolak.',
-                            2: 'Sinyal GPS tidak tersedia.',
-                            3: 'Waktu pencarian GPS habis.'
-                        };
-                        showToast(errorMessages[error.code] || 'Gagal mengambil lokasi.', 'error');
-                        resetGPSButton();
-                    },
-                    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-                );
-            };
-
-            const resetGPSButton = () => {
-                dom.btnGetLocation.disabled = false;
-                dom.btnGetLocation.classList.remove('opacity-70', 'cursor-not-allowed');
-                dom.iconGps.classList.remove('animate-spin');
-                dom.btnGetLocationText.textContent = 'Perbarui Koordinat GPS';
-            };
-
-            const handleSaveRecord = (e) => {
-                e.preventDefault();
-
-                if (!state.currentPosition) {
-                    showToast('Ambil koordinat GPS terlebih dahulu!', 'error');
-                    return;
-                }
-
-                const name = dom.locationName.value.trim() || `Titik-${String(state.records.length + 1).padStart(3, '0')}`;
-                
-                const newRecord = {
-                    id: Date.now(),
-                    name,
-                    category: dom.locationCategory.value,
-                    notes: dom.locationNotes.value.trim(),
-                    lat: state.currentPosition.lat,
-                    lng: state.currentPosition.lng,
-                    accuracy: state.currentPosition.accuracy,
-                    altitude: state.currentPosition.altitude,
-                    timestamp: new Date().toISOString()
-                };
-
-                state.records.push(newRecord);
-                saveRecords();
-                renderRecords();
-                MapManager.renderSavedMarkers();
-
-                // Reset Form
-                dom.locationName.value = '';
-                dom.locationNotes.value = '';
-                showToast(`"${name}" berhasil disimpan!`, 'success');
-            };
-
-            const renderRecords = () => {
-                const query = state.searchQuery.toLowerCase();
-                const filtered = state.records.filter(item =>
-                    item.name.toLowerCase().includes(query) ||
-                    item.category.toLowerCase().includes(query) ||
-                    (item.notes && item.notes.toLowerCase().includes(query))
-                );
-
-                dom.dataCount.textContent = filtered.length;
-                dom.dataList.innerHTML = '';
-
-                if (filtered.length === 0) {
-                    dom.dataList.innerHTML = `
-                        <div class="text-center py-8 bg-white/50 rounded-2xl border border-dashed border-slate-200">
-                            <p class="text-xs text-slate-400">Belum ada data titik yang sesuai.</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                const categoryColors = {
-                    'Umum': 'bg-slate-100 text-slate-600',
-                    'Infrastruktur': 'bg-amber-100 text-amber-700',
-                    'Fasilitas': 'bg-blue-100 text-blue-700',
-                    'Batas Lahan': 'bg-purple-100 text-purple-700',
-                    'Vegetasi': 'bg-emerald-100 text-emerald-700'
-                };
-
-                [...filtered].reverse().forEach(item => {
-                    const date = new Date(item.timestamp);
-                    const timeStr = date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' • ' +
-                                    date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    const badgeStyle = categoryColors[item.category] || categoryColors['Umum'];
-
-                    const card = document.createElement('div');
-                    card.className = 'p-3.5 bg-white/90 border border-slate-200/80 rounded-2xl hover:shadow-md transition-all flex justify-between items-start gap-2';
-                    card.innerHTML = `
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
-                                <h3 class="font-bold text-slate-800 text-sm truncate">${escapeHTML(item.name)}</h3>
-                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeStyle}">${escapeHTML(item.category)}</span>
-                            </div>
-                            ${item.notes ? `<p class="text-xs text-slate-500 mt-0.5 truncate">${escapeHTML(item.notes)}</p>` : ''}
-                            <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-mono-code text-slate-600">
-                                <span class="bg-slate-100 px-1.5 py-0.5 rounded">${item.lat.toFixed(6)}, ${item.lng.toFixed(6)}</span>
-                                <span class="text-[10px] text-slate-400">±${item.accuracy || '-'}m</span>
-                            </div>
-                            <div class="mt-1 text-[10px] text-slate-400">${timeStr}</div>
-                        </div>
-                        <div class="flex flex-col gap-1 flex-shrink-0">
-                            <button data-action="focus" data-lat="${item.lat}" data-lng="${item.lng}" title="Lihat di Peta"
-                                class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition">
-                                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                            </button>
-                            <button data-action="copy" data-coords="${item.lat}, ${item.lng}" title="Salin Koordinat"
-                                class="p-1.5 text-slate-500 hover:bg-slate-100 rounded-lg transition">
-                                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                            </button>
-                            <button data-action="edit" data-id="${item.id}" title="Edit Data"
-                                class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg transition">
-                                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                            </button>
-                            <button data-action="delete" data-id="${item.id}" title="Hapus Titik"
-                                class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition">
-                                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
-                        </div>
-                    `;
-                    dom.dataList.appendChild(card);
-                });
-            };
-
-            const exportToCSV = () => {
-                if (state.records.length === 0) {
-                    showToast('Belum ada data untuk diekspor.', 'error');
-                    return;
-                }
-
-                const headers = ['Nama', 'Kategori', 'Catatan', 'Latitude', 'Longitude', 'Akurasi_Meter', 'Waktu_ISO'];
-                const rows = state.records.map(item => [
-                    `"${item.name.replace(/"/g, '""')}"`,
-                    `"${item.category}"`,
-                    `"${(item.notes || '').replace(/"/g, '""')}"`,
-                    item.lat,
-                    item.lng,
-                    item.accuracy || '',
-                    item.timestamp
-                ].join(','));
-
-                const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-                downloadFile(csvContent, `GeoCollector_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
-                showToast('File CSV berhasil diunduh!', 'success');
-            };
-
-            const exportToGeoJSON = () => {
-                if (state.records.length === 0) {
-                    showToast('Belum ada data untuk diekspor.', 'error');
-                    return;
-                }
-
-                const geojson = {
-                    type: 'FeatureCollection',
-                    features: state.records.map(item => ({
-                        type: 'Feature',
-                        geometry: {
-                            type: 'Point',
-                            coordinates: [item.lng, item.lat] // Standar GeoJSON: [Longitude, Latitude]
-                        },
-                        properties: {
-                            id: item.id,
-                            nama: item.name,
-                            kategori: item.category,
-                            catatan: item.notes || '',
-                            akurasi_m: item.accuracy || null,
-                            waktu: item.timestamp
-                        }
-                    }))
-                };
-
-                downloadFile(JSON.stringify(geojson, null, 2), `GeoCollector_${Date.now()}.geojson`, 'application/geo+json');
-                showToast('File GeoJSON siap untuk QGIS!', 'success');
-            };
-
-            // ==========================================
-            // 6. EVENT LISTENERS (EVENT DELEGATION)
-            // ==========================================
-            const bindEvents = () => {
-                dom.btnGetLocation.addEventListener('click', fetchGPSLocation);
-                dom.geoForm.addEventListener('submit', handleSaveRecord);
-
-                dom.btnCenterMap.addEventListener('click', () => {
-                    if (state.currentPosition) {
-                        MapManager.focusPoint(state.currentPosition.lat, state.currentPosition.lng);
-                    }
-                });
-
-                dom.searchInput.addEventListener('input', (e) => {
-                    state.searchQuery = e.target.value;
-                    renderRecords();
-                });
-
-                // Event Delegation pada List Item
-                dom.dataList.addEventListener('click', (e) => {
-                    const btn = e.target.closest('button[data-action]');
-                    if (!btn) return;
-
-                    const action = btn.dataset.action;
-
-                    if (action === 'focus') {
-                        MapManager.focusPoint(parseFloat(btn.dataset.lat), parseFloat(btn.dataset.lng));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else if (action === 'copy') {
-                        navigator.clipboard.writeText(btn.dataset.coords);
-                        showToast('Koordinat disalin ke clipboard!', 'info');
-                    } else if (action === 'edit') {
-                        const item = state.records.find(r => r.id === Number(btn.dataset.id));
-                        if (item) {
-                            dom.editId.value = item.id;
-                            dom.editName.value = item.name;
-                            dom.editCategory.value = item.category;
-                            dom.editNotes.value = item.notes || '';
-                            toggleModal(dom.editModal, true);
-                        }
-                    } else if (action === 'delete') {
-                        state.records = state.records.filter(r => r.id !== Number(btn.dataset.id));
-                        saveRecords();
-                        renderRecords();
-                        MapManager.renderSavedMarkers();
-                        showToast('Titik koordinat dihapus.', 'info');
-                    }
-                });
-
-                // Submit Form Edit
-                dom.editForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const id = Number(dom.editId.value);
-                    const index = state.records.findIndex(r => r.id === id);
-
-                    if (index !== -1) {
-                        state.records[index].name = dom.editName.value.trim();
-                        state.records[index].category = dom.editCategory.value;
-                        state.records[index].notes = dom.editNotes.value.trim();
-                        saveRecords();
-                        renderRecords();
-                        MapManager.renderSavedMarkers();
-                        toggleModal(dom.editModal, false);
-                        showToast('Perubahan disimpan!', 'success');
-                    }
-                });
-
-                dom.btnEditCancel.addEventListener('click', () => toggleModal(dom.editModal, false));
-
-                // Export & Clear All
-                dom.btnExportCsv.addEventListener('click', exportToCSV);
-                dom.btnExportGeojson.addEventListener('click', exportToGeoJSON);
-
-                dom.btnClearAll.addEventListener('click', () => {
-                    if (state.records.length === 0) {
-                        showToast('Tidak ada data untuk dihapus.', 'info');
-                        return;
-                    }
-                    toggleModal(dom.confirmModal, true);
-                });
-
-                dom.btnModalCancel.addEventListener('click', () => toggleModal(dom.confirmModal, false));
-                dom.btnModalConfirm.addEventListener('click', () => {
-                    state.records = [];
-                    saveRecords();
-                    renderRecords();
-                    MapManager.renderSavedMarkers();
-                    toggleModal(dom.confirmModal, false);
-                    showToast('Semua data berhasil dibersihkan!', 'success');
-                });
-            };
-
-            // ==========================================
-            // 7. INITIALIZATION
-            // ==========================================
-            document.addEventListener('DOMContentLoaded', () => {
-                MapManager.init();
-                renderRecords();
-                bindEvents();
-            });
-        })();
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
